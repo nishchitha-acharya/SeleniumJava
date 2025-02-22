@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="3" passed="1" failed="2" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2025-02-21T17:39:29 IST" name="Suite" finished-at="2025-02-21T17:39:44 IST" duration-ms="15549">
+    <groups>
+      <group name="ErrorValidation">
+        <method signature="LoginErrorValidationTest.Login(java.util.HashMap)[pri:0, instance:Meetings.Test.LoginErrorValidationTest@1608bcbd]" name="Login" class="Meetings.Test.LoginErrorValidationTest"/>
+      </group> <!-- ErrorValidation -->
+    </groups>
+    <test started-at="2025-02-21T17:39:29 IST" name="LoginError" finished-at="2025-02-21T17:39:41 IST" duration-ms="12421">
+      <class name="Meetings.Test.LoginErrorValidationTest">
+        <test-method signature="Login(java.util.HashMap)[pri:0, instance:Meetings.Test.LoginErrorValidationTest@1608bcbd]" started-at="2025-02-21T17:39:29 IST" name="Login" data-provider="getData" finished-at="2025-02-21T17:39:35 IST" duration-ms="5903" status="FAIL">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[{password=Welcome@1234, email=adminperformance@teamyogi.com}]]>
+              </value>
+            </param>
+          </params>
+          <exception class="java.lang.AssertionError">
+            <message>
+              <![CDATA[expected [Email and Password did not match.] but found [Email1 and Password did not match.]]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.AssertionError: expected [Email and Password did not match.] but found [Email1 and Password did not match.]
+at org.testng.Assert.fail(Assert.java:110)
+at org.testng.Assert.failNotEquals(Assert.java:1413)
+at org.testng.Assert.assertEqualsImpl(Assert.java:149)
+at org.testng.Assert.assertEquals(Assert.java:131)
+at org.testng.Assert.assertEquals(Assert.java:655)
+at org.testng.Assert.assertEquals(Assert.java:665)
+at Meetings.Test.LoginErrorValidationTest.Login(LoginErrorValidationTest.java:37)
+at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:64)
+at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+at java.base/java.lang.reflect.Method.invoke(Method.java:564)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:139)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:677)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:221)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:50)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:969)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:194)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:148)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:128)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+at org.testng.TestRunner.privateRun(TestRunner.java:829)
+at org.testng.TestRunner.run(TestRunner.java:602)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:437)
+at org.testng.SuiteRunner$SuiteWorker.run(SuiteRunner.java:475)
+at org.testng.internal.thread.ThreadUtil.lambda$execute$0(ThreadUtil.java:58)
+at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1130)
+at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:630)
+at java.base/java.lang.Thread.run(Thread.java:832)
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.AssertionError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- Login -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:Meetings.Test.LoginErrorValidationTest@1608bcbd]" started-at="2025-02-21T17:39:35 IST" name="tearDown" finished-at="2025-02-21T17:39:35 IST" duration-ms="147" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+        <test-method signature="Login(java.util.HashMap)[pri:0, instance:Meetings.Test.LoginErrorValidationTest@1608bcbd]" started-at="2025-02-21T17:39:35 IST" name="Login" data-provider="getData" finished-at="2025-02-21T17:39:41 IST" duration-ms="5308" status="FAIL">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[{password=Welcome@1235, email=adminperformance@teamyogi.com}]]>
+              </value>
+            </param>
+          </params>
+          <exception class="java.lang.AssertionError">
+            <message>
+              <![CDATA[expected [Email and Password did not match.] but found [Email1 and Password did not match.]]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.AssertionError: expected [Email and Password did not match.] but found [Email1 and Password did not match.]
+at org.testng.Assert.fail(Assert.java:110)
+at org.testng.Assert.failNotEquals(Assert.java:1413)
+at org.testng.Assert.assertEqualsImpl(Assert.java:149)
+at org.testng.Assert.assertEquals(Assert.java:131)
+at org.testng.Assert.assertEquals(Assert.java:655)
+at org.testng.Assert.assertEquals(Assert.java:665)
+at Meetings.Test.LoginErrorValidationTest.Login(LoginErrorValidationTest.java:37)
+at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:64)
+at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+at java.base/java.lang.reflect.Method.invoke(Method.java:564)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:139)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:677)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:221)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:50)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:969)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:194)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:148)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:128)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+at org.testng.TestRunner.privateRun(TestRunner.java:829)
+at org.testng.TestRunner.run(TestRunner.java:602)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:437)
+at org.testng.SuiteRunner$SuiteWorker.run(SuiteRunner.java:475)
+at org.testng.internal.thread.ThreadUtil.lambda$execute$0(ThreadUtil.java:58)
+at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1130)
+at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:630)
+at java.base/java.lang.Thread.run(Thread.java:832)
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.AssertionError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- Login -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:Meetings.Test.LoginErrorValidationTest@1608bcbd]" started-at="2025-02-21T17:39:41 IST" name="tearDown" finished-at="2025-02-21T17:39:41 IST" duration-ms="249" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+      </class> <!-- Meetings.Test.LoginErrorValidationTest -->
+    </test> <!-- LoginError -->
+    <test started-at="2025-02-21T17:39:29 IST" name="CreatingMeeting" finished-at="2025-02-21T17:39:44 IST" duration-ms="15549">
+      <class name="Meetings.Test.CreateMeetingTest">
+        <test-method signature="createMeeting()[pri:0, instance:Meetings.Test.CreateMeetingTest@7582ff54]" started-at="2025-02-21T17:39:29 IST" name="createMeeting" finished-at="2025-02-21T17:39:44 IST" duration-ms="15295" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- createMeeting -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:Meetings.Test.CreateMeetingTest@7582ff54]" started-at="2025-02-21T17:39:44 IST" name="tearDown" finished-at="2025-02-21T17:39:44 IST" duration-ms="213" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+      </class> <!-- Meetings.Test.CreateMeetingTest -->
+    </test> <!-- CreatingMeeting -->
+  </suite> <!-- Suite -->
+</testng-results>
