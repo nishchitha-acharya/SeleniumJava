@@ -18,7 +18,7 @@ public class DataProvider {
 	{
 	 //String str =FileUtils.readFileToString(new File("C:\\Users\\nischitha.dn\\eclipse-workspace\\SeleniumJava\\src\\test\\java\\Meetings\\Data\\LoginData.json"));
 	 
-	 String tt = FileUtils.readFileToString(new File("C:\\\\Users\\\\nischitha.dn\\\\eclipse-workspace\\\\SeleniumJava\\\\src\\\\test\\\\java\\\\Meetings\\\\Data\\\\LoginData.json"), StandardCharsets.UTF_8);
+	 String tt = FileUtils.readFileToString(new File("C:\\Users\\nischitha.dn\\eclipse-workspace\\SeleniumJava\\src\\test\\java\\Meetings\\Data\\LoginData.json"), StandardCharsets.UTF_8);
 	 
 	 ObjectMapper mapper = new ObjectMapper();
 	 

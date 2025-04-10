@@ -14,6 +14,9 @@ import org.testng.Assert;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.JsonMappingException;
+
 import Meetings.PageObjects.LoginPage;
 import Meetings.TestComponent.TestBase;
 
@@ -23,9 +26,9 @@ public class LoginErrorValidationTest extends TestBase {
 	@Test(dataProvider = "getData" ,groups = {"ErrorValidation"})
 	//@Test
 	//public void Login(String EmailId, String password) throws IOException
-	public void Login(HashMap<String , String > input) throws IOException
+	public void Login(HashMap<String , String > input) throws IOException 
 	{
-		WebDriver driver =initialization();
+		//WebDriver driver =initialization();
 		launchApplication();
 		//driver.get("https://performanceautomation.engagedly.com/sign_in?logout=success");
 		LoginPage loginpage = new LoginPage(driver);
@@ -37,6 +40,24 @@ public class LoginErrorValidationTest extends TestBase {
 		Assert.assertEquals("Email and Password did not match.", error);	
 	}
 	
+
+	
+
+	
+   @DataProvider
+   public Object[][] getData() throws  IOException
+	
+	{
+		
+		List<HashMap<String , String >> data =getJsonData(System.getProperty("user.dir")+"\\src\\test\\java\\Meetings\\Data\\LoginData.json");
+		 Object[][] testData = new Object[data.size()][1]; // Each test case is in a separate row
+	        for (int i = 0; i < data.size(); i++) {
+	            testData[i][0] = data.get(i); // Storing each HashMap in Object array
+	        }
+	        return testData;
+	}
+
+
 //	@DataProvider
 //	public Object[][] getData()
 	
@@ -46,28 +67,12 @@ public class LoginErrorValidationTest extends TestBase {
 //				{"adminperformance@teamyogi.com", "Welcome@1235"}
 //				};
 //	}
-	
-	
-
-	
-	@DataProvider
-   public Object[][] getData() throws IOException
-	
-	{
-		/*HashMap<String, String> map = new HashMap();
-		map.put("email", "adminperformance@teamyogi.com");
-		map.put("password", "Welcome@1234");
-		HashMap<String, String> map1 = new HashMap();
-		map1.put("email", "adminperformance@teamyogi.com");
-		map1.put("password", "Welcome@1235"); */
-		List<HashMap<String , String >> data =	getJsonData(System.getProperty("user.dir")+"\\src\\test\\java\\Meetings\\Data\\LoginData.json");
-		//List<HashMap<String , String >> data = getJsonData(System.getProperty("user.dir")+"\\src\\test\\java\\Meetings\\Data\\LoginData.json");
-		//return new Object[][] {{map}, {map1}};
-		return new Object[][] {{data.get(0)}, {data.get(1)}};
-	}
-
-
-
+   /*HashMap<String, String> map = new HashMap();
+	map.put("email", "adminperformance@teamyogi.com");
+	map.put("password", "Welcome@1234");
+	HashMap<String, String> map1 = new HashMap();
+	map1.put("email", "adminperformance@teamyogi.com");
+	map1.put("password", "Welcome@1235"); */
 	
 	
 }

@@ -4,12 +4,15 @@ import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Properties;
 import java.util.concurrent.TimeUnit;
 
 import org.apache.commons.io.FileUtils;
+import org.junit.BeforeClass;
 import org.openqa.selenium.OutputType;
 import org.openqa.selenium.TakesScreenshot;
 import org.openqa.selenium.WebDriver;
@@ -32,7 +35,8 @@ public class TestBase {
 	
 	public WebDriver driver;
 	public static Properties prop;
-
+    @SuppressWarnings("deprecation")
+	@BeforeMethod
 	public WebDriver initialization() throws IOException
 	{
 		prop = new Properties();
@@ -68,31 +72,34 @@ public class TestBase {
 		driver.manage().window().maximize();
 		driver.manage().deleteAllCookies();
 		driver.manage().timeouts().implicitlyWait(50, TimeUnit.SECONDS);
-		
+		launchApplication();
 		
 		return driver;
+
 	
 	}
-	public List<HashMap<String, String>> getJsonData(String filepath) throws JsonMappingException, JsonProcessingException 
+	public List<HashMap<String, String>> getJsonData(String filepath) throws IOException 
 	{
 	 //String str =FileUtils.readFileToString(new File("C:\\Users\\nischitha.dn\\eclipse-workspace\\SeleniumJava\\src\\test\\java\\Meetings\\Data\\LoginData.json"));
-	 
-	 String tt = null;
-	try {
-		tt = FileUtils.readFileToString(new File(filepath), StandardCharsets.UTF_8);
-	} catch (IOException e) {
-		// TODO Auto-generated catch block
-		e.printStackTrace();
-	}
-	 
 	 ObjectMapper mapper = new ObjectMapper();
-	 
-	 List<HashMap<String , String>> data= mapper.readValue(tt, new TypeReference<List<HashMap<String , String >>>(){
+	 String jsonContent = Files.readString(Paths.get(filepath), StandardCharsets.UTF_8);
+	// List<HashMap<String , String>> data= mapper.readValue(jsonContent, new TypeReference<List<HashMap<String , String >>>(){
+	//});
+	// return data; 
+	 return mapper.readValue(jsonContent, new TypeReference<List<HashMap<String, String>>>() {});
+    }
+	public void launchApplication () 
+	{
 		
-
-	});
-	 return data; 
-}
+		String url = prop.getProperty("url");
+        driver.get(url);     
+	 
+	}
+	@AfterMethod(alwaysRun=true)
+	public void tearDown()
+	{
+		driver.close();
+	}
 	
 	public String Screenshot(String testCaseName , WebDriver driver) throws IOException
 	{
@@ -104,17 +111,4 @@ public class TestBase {
 	}
 	
 	
-	public void launchApplication () throws IOException 
-	{
-		
-		String url = prop.getProperty("url");
-        driver.get(url);
-      
-	 
-	}
-	@AfterMethod(alwaysRun=true)
-	public void tearDown()
-	{
-		driver.close();
-	}
 }

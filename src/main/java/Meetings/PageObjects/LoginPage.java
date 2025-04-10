@@ -15,13 +15,13 @@ public class LoginPage {
 
 	
 	@FindBy(name ="user[user_name]")
-	WebElement email ;
+	private WebElement email ;
 	
 	@FindBy(name ="user[password]")
-	WebElement password ;
+	private WebElement password ;
 
 	@FindBy(className ="signin-btn")
-	WebElement login;
+	private WebElement login;
 	
 	public NavigationToMeetingPage login(String email1 , String password1) {
 		email.sendKeys(email1);

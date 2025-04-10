@@ -19,7 +19,7 @@ public class CreateMeetingPage extends AbstractClass{
 
 	
 	@FindBy(xpath ="//indigo-icon[@class='fa-regular fa-xmark']")
-	WebElement closeIcon ;
+	 WebElement closeIcon ;
 	
 	@FindBy(xpath ="//indigo-text[text()='Add']")
 	WebElement addButton ;
