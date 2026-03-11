@@ -18,11 +18,11 @@ public class DataProvider {
 	{
 	 //String str =FileUtils.readFileToString(new File("C:\\Users\\nischitha.dn\\eclipse-workspace\\SeleniumJava\\src\\test\\java\\Meetings\\Data\\LoginData.json"));
 	 
-	 String tt = FileUtils.readFileToString(new File("C:\\Users\\nischitha.dn\\eclipse-workspace\\SeleniumJava\\src\\test\\java\\Meetings\\Data\\LoginData.json"), StandardCharsets.UTF_8);
+	 String inputFile = FileUtils.readFileToString(new File("C:\\Users\\nischitha.dn\\eclipse-workspace\\SeleniumJava\\src\\test\\java\\Meetings\\Data\\LoginData.json"), StandardCharsets.UTF_8);
 	 
 	 ObjectMapper mapper = new ObjectMapper();
 	 
-	 List<HashMap<String , String>> data= mapper.readValue(tt, new TypeReference<List<HashMap<String , String >>>(){
+	 List<HashMap<String , String>> data= mapper.readValue(inputFile , new TypeReference<List<HashMap<String , String >>>(){
 		
 
 	});

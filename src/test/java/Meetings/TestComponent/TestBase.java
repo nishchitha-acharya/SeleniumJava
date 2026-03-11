@@ -88,6 +88,8 @@ public class TestBase {
 	// return data; 
 	 return mapper.readValue(jsonContent, new TypeReference<List<HashMap<String, String>>>() {});
     }
+	
+	
 	public void launchApplication () 
 	{
 		

@@ -4,12 +4,24 @@
   <listeners>
     <listener class-name="Meetings.TestComponent.Listeners"/>
   </listeners>
+  <test thread-count="5" parallel="tests" name="CreatingMeeting(failed)">
+    <classes>
+      <class name="Meetings.Test.CreateMeetingTest">
+        <methods>
+          <include name="tearDown"/>
+          <include name="initialization"/>
+          <include name="createMeeting"/>
+        </methods>
+      </class> <!-- Meetings.Test.CreateMeetingTest -->
+    </classes>
+  </test> <!-- CreatingMeeting(failed) -->
   <test thread-count="5" parallel="tests" name="LoginError(failed)">
     <classes>
       <class name="Meetings.Test.LoginErrorValidationTest">
         <methods>
-          <include name="Login" invocation-numbers="0 1"/>
+          <include name="Login"/>
           <include name="tearDown"/>
+          <include name="initialization"/>
         </methods>
       </class> <!-- Meetings.Test.LoginErrorValidationTest -->
     </classes>
